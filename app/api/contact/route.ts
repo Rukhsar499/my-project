@@ -3,13 +3,21 @@ import { createHash } from "crypto";
 import pool from "@/app/lib/db";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 
-const MAX_BODY_SIZE = 10_000;
-const RATE_LIMIT = 5;
-const WINDOW_MINUTES = 15;
-
-type RateLimitRow = RowDataPacket & {
-  hits: number;
-};
+export async function GET() {
+  return NextResponse.json(
+    {
+      success: true,
+      message: "Contact API is running!",
+      method: "POST",
+    },
+    {
+      status: 200,
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    }
+  );
+}
 
 function response(
   success: boolean,
@@ -29,6 +37,16 @@ function response(
     }
   );
 }
+
+const MAX_BODY_SIZE = 10_000;
+const RATE_LIMIT = 5;
+const WINDOW_MINUTES = 15;
+
+type RateLimitRow = RowDataPacket & {
+  hits: number;
+};
+
+
 
 function cleanString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
